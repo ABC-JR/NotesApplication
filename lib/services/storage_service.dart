@@ -10,11 +10,21 @@ class StorageService {
     final raw = prefs.getString(key);
     if (raw == null) return [];
     final decoded = jsonDecode(raw) as List;
-    return [];
+
+    return decoded.map((e) => Note.fromJson(e)).toList();
   }
 
   Future<void> saveNotes(List<Note> notes) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(key, "[]");
+     final prefs = await SharedPreferences.getInstance();
+    final encoded = jsonEncode(notes.map((e) => e.toJson()).toList());
+    await prefs.setString(key, encoded);
+  }
+  
+  Future<void> deleteNote(String id) async {
+    final List<Note> notes = await getNotes();
+
+    notes.removeWhere((note) => note.id == id);
+
+    await saveNotes(notes);
   }
 }

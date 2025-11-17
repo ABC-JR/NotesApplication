@@ -12,7 +12,23 @@ class Note {
       'id':id , 
       'title':title , 
       'content': content , 
-      'createdAt': createdAt
+      'createdAt': createdAt.toIso8601String()
     };
   }
+
+
+  factory Note.fromJson(Map<String  , dynamic> json){
+    return Note(
+      id: json['id'] as String
+
+    , title:  json['title'] as String
+    , content:  json['content'] as String
+    , createdAt:   DateTime.parse(json['createdAt'])
+    );
+
+  }
+
+
+
+
 }
